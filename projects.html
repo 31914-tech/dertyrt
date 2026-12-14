@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ผลงานและโครงงาน | Portfolio ณัฐธิดา สุขสวัสดิ์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['Prompt', 'sans-serif'] },
+        colors: { navy: { 50:'#eef2ff', 100:'#e0e7ff', 600:'#2b4aa8', 700:'#1e3a8a', 800:'#172c6b', 900:'#0f1f4b' } }
+      } }
+    }
+  </script>
+  <script>
+    document.addEventListener('error', function (e) {
+      var el = e.target;
+      if (el && el.tagName === 'IMG' && !el.dataset.fb) {
+        el.dataset.fb = '1';
+        el.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#e2e8f0"/><text x="50%" y="50%" fill="#64748b" font-size="28" text-anchor="middle" font-family="sans-serif">Image</text></svg>');
+      }
+    }, true);
+  </script>
+</head>
+<body class="font-sans text-slate-700 bg-slate-50 antialiased">
+
+  <!-- ===== NAVBAR (เหมือนกันทุกหน้า) ===== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-navy-800 text-lg">Natthida<span class="text-amber-500">.</span>Portfolio</a>
+      <ul class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <li><a href="index.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">หน้าแรก</a></li>
+        <li><a href="about.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">ประวัติส่วนตัว</a></li>
+        <li><a href="projects.html" class="px-3 py-2 rounded-lg bg-navy-700 text-white">ผลงาน</a></li>
+        <li><a href="activities.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">กิจกรรม/เกียรติบัตร</a></li>
+        <li><a href="contact.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">ติดต่อ</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="เปิดเมนู">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+    <ul id="mobileMenu" class="hidden md:hidden px-4 pb-3 space-y-1 text-sm font-medium">
+      <li><a href="index.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">หน้าแรก</a></li>
+      <li><a href="about.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">ประวัติส่วนตัว</a></li>
+      <li><a href="projects.html" class="block px-3 py-2 rounded-lg bg-navy-700 text-white">ผลงาน</a></li>
+      <li><a href="activities.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">กิจกรรม/เกียรติบัตร</a></li>
+      <li><a href="contact.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">ติดต่อ</a></li>
+    </ul>
+  </header>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <h1 class="text-3xl md:text-4xl font-bold">ผลงานและโครงงาน</h1>
+      <p class="text-slate-300 mt-2">รวมผลงานวิชาการ โครงงาน และชิ้นงานสร้างสรรค์ คลิกที่การ์ดเพื่อดูรายละเอียด</p>
+    </div>
+  </section>
+
+  <!-- ===== FILTER + GRID ===== -->
+  <section class="max-w-6xl mx-auto px-4 py-12">
+    <div id="filters" class="flex flex-wrap gap-2 mb-8">
+      <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-navy-700 text-white">ทั้งหมด</button>
+      <button data-filter="academic" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:border-navy-700">วิชาการ</button>
+      <button data-filter="creative" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:border-navy-700">กิจกรรม/สร้างสรรค์</button>
+    </div>
+    <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ===== MODAL ===== -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">
+      <button id="modalClose" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 text-white text-xl leading-none hover:bg-black" aria-label="ปิด">&times;</button>
+      <img id="mImg" src="" alt="" class="w-full aspect-video object-cover rounded-t-2xl">
+      <div class="p-6 md:p-8">
+        <span id="mCat" class="text-xs px-2 py-1 rounded-full"></span>
+        <h3 id="mTitle" class="text-2xl font-bold text-navy-800 mt-3"></h3>
+        <p id="mDesc" class="mt-3 leading-relaxed"></p>
+        <h4 class="font-semibold text-navy-800 mt-5 mb-2">รายละเอียดโครงงาน</h4>
+        <ul id="mList" class="list-disc pl-5 space-y-1 text-sm"></ul>
+        <p id="mMeta" class="text-xs text-slate-500 mt-5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER (เหมือนกันทุกหน้า) ===== -->
+  <footer class="bg-navy-900 text-slate-300 mt-8">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <p class="text-white font-bold text-lg">Natthida<span class="text-amber-400">.</span>Portfolio</p>
+        <p class="mt-2 text-slate-400">เว็บไซต์ Portfolio เพื่อยื่นสมัครเข้าศึกษาต่อระดับมหาวิทยาลัย (TCAS)</p>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-2">เมนู</p>
+        <ul class="space-y-1">
+          <li><a href="index.html" class="hover:text-white">หน้าแรก</a></li>
+          <li><a href="about.html" class="hover:text-white">ประวัติส่วนตัว</a></li>
+          <li><a href="projects.html" class="hover:text-white">ผลงาน</a></li>
+          <li><a href="activities.html" class="hover:text-white">กิจกรรม/เกียรติบัตร</a></li>
+          <li><a href="contact.html" class="hover:text-white">ติดต่อ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-2">ติดต่อ</p>
+        <p>natthida.s@example.com</p>
+        <p>081-234-5678</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 text-center text-xs text-slate-500 py-4">© 2026 ณัฐธิดา สุขสวัสดิ์ · สงวนลิขสิทธิ์</div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', function () {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    /* ====================================================================
+       ข้อมูลผลงาน (แก้ไข title / desc / details / รูปภาพ ได้ที่นี่)
+       หมายเหตุ: ตำแหน่งรูปภาพของแต่ละชิ้นมีคอมเมนต์กำกับไว้ในแต่ละรายการ
+       ==================================================================== */
+    var projects = [
+      {
+        id: 1, cat: 'academic', title: 'แอปคัดแยกขยะอัจฉริยะ',
+        // เปลี่ยนเป็นรูปหน้าปกผลงานชิ้นที่ 1: images/project-1.jpg
+        img: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80',
+        desc: 'แอปพลิเคชันใช้ AI จำแนกประเภทขยะจากภาพถ่าย พร้อมแนะนำวิธีทิ้งอย่างถูกต้อง',
+        details: ['ใช้ Python และ TensorFlow Lite ฝึกโมเดลจำแนกขยะ 6 ประเภท', 'ความแม่นยำของโมเดล 91% จากชุดข้อมูลที่เก็บเอง 2,000 ภาพ', 'ทดลองใช้จริงในโรงเรียนกับนักเรียน 300 คน ปริมาณขยะรีไซเคิลเพิ่มขึ้น 35%'],
+        meta: 'ปีการศึกษา 2568 · รางวัลชนะเลิศโครงงานคอมพิวเตอร์ ระดับเขตพื้นที่'
+      },
+      {
+        id: 2, cat: 'academic', title: 'ระบบสูบน้ำพลังงานแสงอาทิตย์',
+        // เปลี่ยนเป็นรูปหน้าปกผลงานชิ้นที่ 2: images/project-2.jpg
+        img: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1200&q=80',
+        desc: 'โครงงานวิทยาศาสตร์ออกแบบและสร้างระบบสูบน้ำต้นทุนต่ำ สำหรับแปลงเกษตรในชุมชน',
+        details: ['ออกแบบวงจรควบคุมด้วยไมโครคอนโทรลเลอร์ ESP32', 'ประหยัดค่าไฟเทียบกับปั๊มไฟฟ้าเดิมประมาณ 100%', 'ส่งมอบให้แปลงเกษตรชุมชน 1 แห่งใช้งานจริง'],
+        meta: 'ปีการศึกษา 2567 · เหรียญทอง การประกวดโครงงานวิทยาศาสตร์'
+      },
+      {
+        id: 3, cat: 'academic', title: 'เว็บไซต์ข้อมูลวิสาหกิจชุมชน',
+        // เปลี่ยนเป็นรูปหน้าปกผลงานชิ้นที่ 3: images/project-3.jpg
+        img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80',
+        desc: 'พัฒนาเว็บไซต์ช่วยขายสินค้าท้องถิ่นให้กลุ่มแม่บ้านในชุมชนใกล้โรงเรียน',
+        details: ['ออกแบบ UI ด้วย Figma และพัฒนาด้วย HTML, Tailwind CSS, JavaScript', 'มีระบบแคตตาล็อกสินค้าและลิงก์สั่งซื้อผ่าน Line', 'ยอดขายออนไลน์ของกลุ่มเพิ่มขึ้นภายใน 3 เดือน'],
+        meta: 'ปีการศึกษา 2568 · โครงงานบริการสังคม'
+      },
+      {
+        id: 4, cat: 'creative', title: 'ชุดภาพวาดรณรงค์ลดโลกร้อน',
+        // เปลี่ยนเป็นรูปหน้าปกผลงานชิ้นที่ 4: images/project-4.jpg
+        img: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=1200&q=80',
+        desc: 'ผลงานศิลปะดิจิทัลและภาพวาดสีน้ำ 8 ภาพ สื่อสารเรื่องวิกฤตสิ่งแวดล้อม',
+        details: ['ใช้เทคนิคสีน้ำผสมงานดิจิทัลด้วย Procreate', 'จัดแสดงในนิทรรศการศิลปะของโรงเรียน', 'ภาพชุดนี้ถูกนำไปใช้เป็นโปสเตอร์รณรงค์ในโรงเรียน'],
+        meta: 'ปีการศึกษา 2567 · นิทรรศการศิลปะ โรงเรียนสาธิตตัวอย่างวิทยา'
+      },
+      {
+        id: 5, cat: 'academic', title: 'หุ่นยนต์ผู้ช่วยตรวจจับสิ่งกีดขวาง',
+        // เปลี่ยนเป็นรูปหน้าปกผลงานชิ้นที่ 5: images/project-5.jpg
+        img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80',
+        desc: 'หุ่นยนต์ต้นแบบที่ช่วยนำทางผู้พิการทางสายตาด้วยเซนเซอร์อัลตราโซนิก',
+        details: ['ใช้ Arduino ร่วมกับเซนเซอร์วัดระยะและมอเตอร์สั่นเตือน', 'ทดสอบการตอบสนองต่อสิ่งกีดขวางภายในระยะ 2 เมตร', 'เข้าร่วมการแข่งขันหุ่นยนต์ระดับภาค'],
+        meta: 'ปีการศึกษา 2568 · รองชนะเลิศอันดับ 1 การแข่งขันหุ่นยนต์ระดับภาค'
+      },
+      {
+        id: 6, cat: 'creative', title: 'สารคดีสั้น "เสียงจากชุมชน"',
+        // เปลี่ยนเป็นรูปหน้าปกผลงานชิ้นที่ 6: images/project-6.jpg
+        img: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80',
+        desc: 'ภาพยนตร์สารคดีสั้นความยาว 8 นาที บอกเล่าวิถีชีวิตและภูมิปัญญาท้องถิ่น',
+        details: ['รับผิดชอบทั้งการถ่ายทำ ตัดต่อ และเขียนบท', 'ใช้ DaVinci Resolve ตัดต่อและปรับสี', 'ฉายในงานวันวิชาการของโรงเรียน'],
+        meta: 'ปีการศึกษา 2568 · ผลงานสร้างสรรค์ด้านสื่อ'
+      }
+    ];
+
+    var catLabel = { academic: 'วิชาการ', creative: 'กิจกรรม/สร้างสรรค์' };
+    var catClass = { academic: 'bg-navy-100 text-navy-700', creative: 'bg-amber-100 text-amber-700' };
+    var grid = document.getElementById('grid');
+
+    function render(filter) {
+      grid.innerHTML = '';
+      projects.filter(function (p) { return filter === 'all' || p.cat === filter; }).forEach(function (p) {
+        var card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl overflow-hidden shadow hover:shadow-xl transition flex flex-col';
+        card.innerHTML =
+          '<img src="' + p.img.replace('w=1200', 'w=800') + '" alt="' + p.title + '" class="w-full aspect-video object-cover">' +
+          '<div class="p-5 flex flex-col flex-1">' +
+            '<span class="self-start text-xs px-2 py-1 rounded-full ' + catClass[p.cat] + '">' + catLabel[p.cat] + '</span>' +
+            '<h3 class="font-semibold text-lg mt-3 text-navy-800">' + p.title + '</h3>' +
+            '<p class="text-sm text-slate-500 mt-2 flex-1">' + p.desc + '</p>' +
+            '<button data-id="' + p.id + '" class="open-btn mt-4 self-start bg-navy-700 hover:bg-navy-800 text-white text-sm px-4 py-2 rounded-lg transition">ดูรายละเอียด</button>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+    }
+    render('all');
+
+    // ปุ่มกรองหมวดหมู่
+    document.getElementById('filters').addEventListener('click', function (e) {
+      var btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(function (b) {
+        b.className = 'filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:border-navy-700';
+      });
+      btn.className = 'filter-btn px-4 py-2 rounded-full text-sm font-medium bg-navy-700 text-white';
+      render(btn.dataset.filter);
+    });
+
+    // Modal
+    var modal = document.getElementById('modal');
+    function openModal(id) {
+      var p = projects.filter(function (x) { return x.id === id; })[0];
+      if (!p) return;
+      document.getElementById('mImg').src = p.img;
+      document.getElementById('mImg').alt = p.title;
+      document.getElementById('mTitle').textContent = p.title;
+      document.getElementById('mDesc').textContent = p.desc;
+      document.getElementById('mMeta').textContent = p.meta;
+      var cat = document.getElementById('mCat');
+      cat.textContent = catLabel[p.cat];
+      cat.className = 'text-xs px-2 py-1 rounded-full ' + catClass[p.cat];
+      var list = document.getElementById('mList');
+      list.innerHTML = '';
+      p.details.forEach(function (d) { var li = document.createElement('li'); li.textContent = d; list.appendChild(li); });
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    grid.addEventListener('click', function (e) {
+      var btn = e.target.closest('.open-btn');
+      if (btn) openModal(Number(btn.dataset.id));
+    });
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>

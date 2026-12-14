@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อ | Portfolio ณัฐธิดา สุขสวัสดิ์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['Prompt', 'sans-serif'] },
+        colors: { navy: { 50:'#eef2ff', 100:'#e0e7ff', 600:'#2b4aa8', 700:'#1e3a8a', 800:'#172c6b', 900:'#0f1f4b' } }
+      } }
+    }
+  </script>
+  <script>
+    document.addEventListener('error', function (e) {
+      var el = e.target;
+      if (el && el.tagName === 'IMG' && !el.dataset.fb) {
+        el.dataset.fb = '1';
+        el.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#e2e8f0"/><text x="50%" y="50%" fill="#64748b" font-size="28" text-anchor="middle" font-family="sans-serif">Image</text></svg>');
+      }
+    }, true);
+  </script>
+</head>
+<body class="font-sans text-slate-700 bg-slate-50 antialiased">
+
+  <!-- ===== NAVBAR (เหมือนกันทุกหน้า) ===== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-navy-800 text-lg">Natthida<span class="text-amber-500">.</span>Portfolio</a>
+      <ul class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <li><a href="index.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">หน้าแรก</a></li>
+        <li><a href="about.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">ประวัติส่วนตัว</a></li>
+        <li><a href="projects.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">ผลงาน</a></li>
+        <li><a href="activities.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">กิจกรรม/เกียรติบัตร</a></li>
+        <li><a href="contact.html" class="px-3 py-2 rounded-lg bg-navy-700 text-white">ติดต่อ</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="เปิดเมนู">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+    <ul id="mobileMenu" class="hidden md:hidden px-4 pb-3 space-y-1 text-sm font-medium">
+      <li><a href="index.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">หน้าแรก</a></li>
+      <li><a href="about.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">ประวัติส่วนตัว</a></li>
+      <li><a href="projects.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">ผลงาน</a></li>
+      <li><a href="activities.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">กิจกรรม/เกียรติบัตร</a></li>
+      <li><a href="contact.html" class="block px-3 py-2 rounded-lg bg-navy-700 text-white">ติดต่อ</a></li>
+    </ul>
+  </header>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <h1 class="text-3xl md:text-4xl font-bold">ติดต่อฉัน</h1>
+      <p class="text-slate-300 mt-2">สนใจผลงานหรืออยากสอบถามข้อมูลเพิ่มเติม ติดต่อได้ตามช่องทางด้านล่างเลยครับ/ค่ะ</p>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10">
+
+    <!-- ช่องทางติดต่อ -->
+    <div>
+      <h2 class="text-2xl font-bold text-navy-800 mb-5">ช่องทางการติดต่อ</h2>
+      <ul class="space-y-4">
+        <li class="flex items-center gap-4 bg-white rounded-xl shadow p-4">
+          <span class="w-11 h-11 rounded-full bg-navy-100 text-navy-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          </span>
+          <div><p class="text-xs text-slate-500">อีเมล</p><a href="mailto:natthida.s@example.com" class="font-medium hover:text-navy-700">natthida.s@example.com</a></div>
+        </li>
+        <li class="flex items-center gap-4 bg-white rounded-xl shadow p-4">
+          <span class="w-11 h-11 rounded-full bg-navy-100 text-navy-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+          </span>
+          <div><p class="text-xs text-slate-500">โทรศัพท์</p><a href="tel:0812345678" class="font-medium hover:text-navy-700">081-234-5678</a></div>
+        </li>
+        <li class="flex items-center gap-4 bg-white rounded-xl shadow p-4">
+          <span class="w-11 h-11 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold text-sm">LINE</span>
+          <div><p class="text-xs text-slate-500">Line ID</p><a href="https://line.me/ti/p/~natthida.s" target="_blank" rel="noopener" class="font-medium hover:text-navy-700">@natthida.s</a></div>
+        </li>
+        <li class="flex items-center gap-4 bg-white rounded-xl shadow p-4">
+          <span class="w-11 h-11 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-sm">IG</span>
+          <div><p class="text-xs text-slate-500">Instagram</p><a href="https://instagram.com/natthida.s" target="_blank" rel="noopener" class="font-medium hover:text-navy-700">@natthida.s</a></div>
+        </li>
+      </ul>
+
+      <div class="mt-6 bg-white rounded-xl shadow p-5 flex items-center gap-5">
+        <!-- เปลี่ยนเป็นรูป QR Code Line ของคุณ: images/qr-line.png (แก้ค่า data= ในลิงก์นี้เป็นลิงก์ Line ของคุณได้เช่นกัน) -->
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fline.me%2Fti%2Fp%2F~natthida.s" alt="QR Code Line" class="w-32 h-32 aspect-square object-cover rounded-lg border border-slate-200">
+        <div>
+          <p class="font-semibold text-navy-800">สแกนเพื่อเพิ่มเพื่อนใน Line</p>
+          <p class="text-sm text-slate-500 mt-1">ใช้กล้องมือถือหรือแอป Line สแกนได้ทันที</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ฟอร์มติดต่อ -->
+    <div>
+      <h2 class="text-2xl font-bold text-navy-800 mb-5">ส่งข้อความถึงฉัน</h2>
+      <form id="contactForm" class="bg-white rounded-2xl shadow p-6 space-y-4">
+        <div>
+          <label for="name" class="block text-sm font-medium mb-1">ชื่อ</label>
+          <input id="name" name="name" type="text" required placeholder="ชื่อ-นามสกุลของคุณ" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-navy-600">
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-medium mb-1">อีเมล</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-navy-600">
+        </div>
+        <div>
+          <label for="message" class="block text-sm font-medium mb-1">ข้อความ</label>
+          <textarea id="message" name="message" rows="5" required placeholder="พิมพ์ข้อความของคุณที่นี่..." class="w-full border border-slate-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-navy-600"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-navy-700 hover:bg-navy-800 text-white font-semibold py-3 rounded-lg transition">ส่งข้อความ</button>
+        <p id="formOk" class="hidden text-center text-green-700 bg-green-50 rounded-lg py-3 text-sm">ส่งข้อความเรียบร้อยแล้ว ขอบคุณที่ติดต่อมาครับ/ค่ะ</p>
+      </form>
+      <p class="text-xs text-slate-400 mt-3">* ฟอร์มนี้เป็นตัวอย่างการแสดงผล หากต้องการให้ส่งอีเมลจริง ให้เชื่อมกับบริการ เช่น Formspree หรือ EmailJS</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER (เหมือนกันทุกหน้า) ===== -->
+  <footer class="bg-navy-900 text-slate-300">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <p class="text-white font-bold text-lg">Natthida<span class="text-amber-400">.</span>Portfolio</p>
+        <p class="mt-2 text-slate-400">เว็บไซต์ Portfolio เพื่อยื่นสมัครเข้าศึกษาต่อระดับมหาวิทยาลัย (TCAS)</p>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-2">เมนู</p>
+        <ul class="space-y-1">
+          <li><a href="index.html" class="hover:text-white">หน้าแรก</a></li>
+          <li><a href="about.html" class="hover:text-white">ประวัติส่วนตัว</a></li>
+          <li><a href="projects.html" class="hover:text-white">ผลงาน</a></li>
+          <li><a href="activities.html" class="hover:text-white">กิจกรรม/เกียรติบัตร</a></li>
+          <li><a href="contact.html" class="hover:text-white">ติดต่อ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-2">ติดต่อ</p>
+        <p>natthida.s@example.com</p>
+        <p>081-234-5678</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 text-center text-xs text-slate-500 py-4">© 2026 ณัฐธิดา สุขสวัสดิ์ · สงวนลิขสิทธิ์</div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', function () {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('formOk').classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body>
+</html>

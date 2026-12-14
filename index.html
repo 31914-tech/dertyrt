@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หน้าแรก | Portfolio ณัฐธิดา สุขสวัสดิ์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['Prompt', 'sans-serif'] },
+        colors: { navy: { 50:'#eef2ff', 100:'#e0e7ff', 600:'#2b4aa8', 700:'#1e3a8a', 800:'#172c6b', 900:'#0f1f4b' } }
+      } }
+    }
+  </script>
+  <script>
+    // ถ้ารูปโหลดไม่สำเร็จ ให้แสดงรูปแทนที่ (placeholder) แทนรูปแตก
+    document.addEventListener('error', function (e) {
+      var el = e.target;
+      if (el && el.tagName === 'IMG' && !el.dataset.fb) {
+        el.dataset.fb = '1';
+        el.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#e2e8f0"/><text x="50%" y="50%" fill="#64748b" font-size="28" text-anchor="middle" font-family="sans-serif">Image</text></svg>');
+      }
+    }, true);
+  </script>
+</head>
+<body class="font-sans text-slate-700 bg-slate-50 antialiased">
+
+  <!-- ===== NAVBAR (เหมือนกันทุกหน้า) ===== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-navy-800 text-lg">Tepjinda<span class="text-amber-500">.</span>Portfolio</a>
+      <ul class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <li><a href="index.html" class="px-3 py-2 rounded-lg bg-navy-700 text-white">หน้าแรก</a></li>
+        <li><a href="about.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">ประวัติส่วนตัว</a></li>
+        <li><a href="projects.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">ผลงาน</a></li>
+        <li><a href="activities.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">กิจกรรม/เกียรติบัตร</a></li>
+        <li><a href="contact.html" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-700">ติดต่อ</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="เปิดเมนู">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+    <ul id="mobileMenu" class="hidden md:hidden px-4 pb-3 space-y-1 text-sm font-medium">
+      <li><a href="index.html" class="block px-3 py-2 rounded-lg bg-navy-700 text-white">หน้าแรก</a></li>
+      <li><a href="about.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">ประวัติส่วนตัว</a></li>
+      <li><a href="projects.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">ผลงาน</a></li>
+      <li><a href="activities.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">กิจกรรม/เกียรติบัตร</a></li>
+      <li><a href="contact.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">ติดต่อ</a></li>
+    </ul>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="inline-block bg-white/10 text-amber-300 text-sm px-3 py-1 rounded-full mb-4">Portfolio สำหรับ TCAS รอบที่ 1</p>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight">สวัสดีครับ/ค่ะ<br>ฉันชื่อ <span class="text-amber-400">เทพจินฎาษ์ ชีพจำเป็น</span></h1>
+        <p class="mt-5 text-slate-200 leading-relaxed">นักเรียนชั้นมัธยมศึกษาปีที่ 5โรงเรียนโรงเรียนเตรียมอุดมศึกษาพัฒนาการ รัชดา&nbsp;<br>มุ่งมั่นศึกษาต่อ <b>คณะพาณิชยศาสตร์ สาขาธุรกิจบัณฑิต</b></p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="projects.html" class="bg-amber-400 hover:bg-amber-300 text-navy-900 font-semibold px-6 py-3 rounded-xl transition">ดูผลงานของฉัน</a>
+          <a href="contact.html" class="border border-white/40 hover:bg-white/10 px-6 py-3 rounded-xl transition">ติดต่อฉัน</a>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <!-- เปลี่ยนเป็นรูปโปรไฟล์ของคุณ: images/profile.jpg -->
+        <img src="image/25385.jpg"
+             alt="รูปโปรไฟล์นักเรียน" class="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover aspect-square border-8 border-white/20 shadow-2xl">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
+    <div class="bg-white rounded-2xl shadow-lg grid grid-cols-2 md:grid-cols-4 divide-x divide-slate-100 text-center py-6">
+      <div><p class="text-3xl font-bold text-navy-700">3.85</p><p class="text-sm text-slate-500">GPAX</p></div>
+      <div><p class="text-3xl font-bold text-navy-700">12+</p><p class="text-sm text-slate-500">โครงงาน/ผลงาน</p></div>
+      <div><p class="text-3xl font-bold text-navy-700">8</p><p class="text-sm text-slate-500">รางวัลและเกียรติบัตร</p></div>
+      <div><p class="text-3xl font-bold text-navy-700">100+</p><p class="text-sm text-slate-500">ชั่วโมงจิตอาสา</p></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED WORKS ===== -->
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-navy-800">ผลงานเด่น</h2>
+        <p class="text-slate-500 mt-1">ผลงานที่ภาคภูมิใจที่สุด 3 ชิ้น</p>
+      </div>
+      <a href="projects.html" class="text-navy-700 font-medium hover:underline">ดูทั้งหมด →</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-xl transition">
+        <!-- เปลี่ยนเป็นรูปหน้าปกผลงานชิ้นที่ 1: images/project-1.jpg -->
+        <img src="image/1782048196321.jpg">
+        <div class="p-5">
+          <span class="text-xs bg-navy-100 text-navy-700 px-2 py-1 rounded-full">ด้านความเป็นผู้นำ&nbsp;</span>
+          <h3 class="font-semibold text-lg mt-3 text-navy-800">จัดกิจกรรมนันทนาการ</h3>
+          <p class="text-sm text-slate-500 mt-2">จัดกิจกรรมนันทนาการให้น้องๆบ้านคามิลเลียน</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-xl transition">
+        <!-- เปลี่ยนเป็นรูปหน้าปกผลงานชิ้นที่ 2: images/project-2.jpg -->
+        <img src="image/inbound5266736503209498570.jpg" class="w-full aspect-video object-cover">
+        <div class="p-5">
+          <span class="text-xs bg-navy-100 text-navy-700 px-2 py-1 rounded-full">การทำงานร่วมกับผู้อื่น</span>
+          <h3 class="font-semibold text-lg mt-3 text-navy-800">การแข่งขันโคฟเวอร์แดน</h3>
+          <p class="text-sm text-slate-500 mt-2">แข่งขันโคฟเวอร์แดนซ์ในโรงเรียน</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-xl transition">
+        <!-- เปลี่ยนเป็นรูปหน้าปกผลงานชิ้นที่ 3: images/project-3.jpg -->
+        <img src="image/IMG_20260610_170817_237.jpg" alt="ผลงานศิลปะสร้างสรรค์" class="w-full aspect-video object-cover">
+        <div class="p-5">
+          <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">การทำงานร่วมกับผู้อื่น</span>
+          <h3 class="font-semibold text-lg mt-3 text-navy-800">การแข่งขันทำพานไหว้ครู</h3>
+          <p class="text-sm text-slate-500 mt-2">การแข่งขันทำพานไหว้ครูในระดับชั้น</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER (เหมือนกันทุกหน้า) ===== -->
+  <footer class="bg-navy-900 text-slate-300 mt-8">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <p class="text-white font-bold text-lg">Tepjinda<span class="text-amber-400">.</span>Portfolio</p>
+        <p class="mt-2 text-slate-400">เว็บไซต์ Portfolio เพื่อยื่นสมัครเข้าศึกษาต่อระดับมหาวิทยาลัย (TCAS)</p>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-2">เมนู</p>
+        <ul class="space-y-1">
+          <li><a href="index.html" class="hover:text-white">หน้าแรก</a></li>
+          <li><a href="about.html" class="hover:text-white">ประวัติส่วนตัว</a></li>
+          <li><a href="projects.html" class="hover:text-white">ผลงาน</a></li>
+          <li><a href="activities.html" class="hover:text-white">กิจกรรม/เกียรติบัตร</a></li>
+          <li><a href="contact.html" class="hover:text-white">ติดต่อ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-white font-semibold mb-2">ติดต่อ</p>
+        <p>Tepjinda@example.com</p>
+        <p>080-666-3629&nbsp;</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 text-center text-xs text-slate-500 py-4">© 2026 เทพจินฎาษ์ ชีพจำเป็น · สงวนลิขสิทธิ์</div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', function () {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
